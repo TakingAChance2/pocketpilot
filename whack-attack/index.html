@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17132d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Whack Attack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Whack Attack!</title>
+<style>
+:root{color-scheme:dark;--bg:#17132d;--panel:#242044;--pink:#ff4f9a;--lime:#c9ff55;--cream:#fff6df}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#383064 0,#17132d 58%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--cream);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);display:flex;justify-content:center}.wrap{width:min(100%,520px);padding:22px 0 30px}.top{text-align:center}.logo{font-size:clamp(2.2rem,10vw,3.7rem);font-weight:1000;line-height:.9;letter-spacing:-2px;text-shadow:4px 4px 0 #6c397e}.logo span{color:var(--lime)}.sub{margin:12px 0 20px;color:#d5cdec;font-weight:650}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:15px;padding:10px 5px;text-align:center}.stat small{display:block;color:#bfb5df;font-size:.7rem;font-weight:800;letter-spacing:.08em}.stat strong{font-size:1.45rem}.arena{background:linear-gradient(145deg,#2c2750,#211c3e);border:2px solid #ffffff22;border-radius:24px;padding:14px;box-shadow:0 16px 40px #08061680}.message{min-height:48px;display:grid;place-items:center;text-align:center;font-weight:850;font-size:1.05rem;padding:5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hole{border:0;border-radius:18px;aspect-ratio:1;background:radial-gradient(ellipse at center,#100d20 0 46%,#4c3d71 48% 60%,#30264f 63%);display:grid;place-items:center;position:relative;overflow:hidden;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}.hole:active{transform:scale(.96)}.mole{font-size:clamp(2.7rem,12vw,4.4rem);filter:drop-shadow(0 5px 2px #0008);animation:pop .13s ease-out}.hole.good{outline:3px solid var(--lime)}@keyframes pop{from{transform:translateY(22px) scale(.7)}to{transform:translateY(0) scale(1)}}.controls{display:flex;gap:10px;margin-top:14px}.btn{flex:1;border:0;border-radius:15px;padding:15px 12px;font-size:1rem;font-weight:950;cursor:pointer;touch-action:manipulation}.start{background:var(--lime);color:#201a35;box-shadow:0 4px 0 #83a82e}.reset{background:#ffffff18;color:var(--cream);border:1px solid #ffffff30}.hint{text-align:center;color:#c7bedf;font-size:.83rem;line-height:1.5;margin:15px 8px 0}.footer{text-align:center;font-size:.75rem;color:#9389b5;margin-top:18px;font-weight:700}.burst{position:fixed;pointer-events:none;font-size:2rem;animation:fly .55s ease-out forwards}@keyframes fly{to{transform:translateY(-75px) scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">WHACK <span>ATTACK!</span></div><div class="sub">30 seconds. Nine holes. Absolute chaos. 🤪</div></header>
+<section class="stats" aria-label="Game stats"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>TIME LEFT</small><strong id="time">30</strong></div><div class="stat"><small>BEST</small><strong id="best">0</strong></div></section>
+<section class="arena"><div class="message" id="message" aria-live="polite">Ready to cause some mischief?</div><div class="grid" id="grid" aria-label="Whack the silly characters"></div></section>
+<div class="controls"><button class="btn start" id="start">LET'S WHACK! 🔨</button><button class="btn reset" id="reset">RESET BEST</button></div>
+<p class="hint">Tap the silly face when it pops up. Every hit scores a point. Misses don't hurt — but don't tap an empty hole! The faces get faster as time runs out.</p>
+<div class="footer">WHACK ATTACK • A tiny game for big bragging rights</div>
+</main>
+<script>
+const grid=document.getElementById('grid'),scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),bestEl=document.getElementById('best'),msg=document.getElementById('message'),startBtn=document.getElementById('start');
+const faces=['🤪','😈','🤡','🥸','🐵','👽','😵‍💫','🦆','🐸'];
+let score=0,best=Number(localStorage.getItem('whackAttackBest')||0),time=30,active=-1,running=false,clock=null,spawn=null,round=0;
+bestEl.textContent=best;
+for(let i=0;i<9;i++){const b=document.createElement('button');b.className='hole';b.setAttribute('aria-label','Hole '+(i+1));b.addEventListener('click',()=>hit(i,b));grid.appendChild(b)}
+const holes=[...grid.children];
+function clearMole(){holes.forEach(h=>{h.innerHTML='';h.classList.remove('good')});active=-1}
+function pop(){if(!running)return;clearMole();let next=Math.floor(Math.random()*9);if(next===active)next=(next+1)%9;active=next;const face=faces[Math.floor(Math.random()*faces.length)];holes[next].innerHTML='<span class="mole">'+face+'</span>';holes[next].classList.add('good');round++}
+function schedule(){if(!running)return;pop();const delay=Math.max(390,900-(30-time)*18);spawn=setTimeout(schedule,delay)}
+function hit(i,el){if(!running)return;if(i===active){score++;scoreEl.textContent=score;msg.textContent=['BOOM! Nice one! 💥','Got ’em! 😂','That face had it coming!','WHACKTASTIC! 🔨','Legendary tapping!'][Math.floor(Math.random()*5)];const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.textContent=['💥','⭐','😂','+1'][Math.floor(Math.random()*4)];b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+10)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),600);clearMole()}else{msg.textContent=['Too eager! 😂','No face, no whack!','Save that swing!'][Math.floor(Math.random()*3)]}}
+function finish(){running=false;clearInterval(clock);clearTimeout(spawn);clearMole();if(score>best){best=score;localStorage.setItem('whackAttackBest',best);bestEl.textContent=best;msg.textContent='NEW HIGH SCORE! You absolute menace! 🏆'}else{msg.textContent=score>=20?'MASSIVE WHACKING! You smashed it! 🏆':'Time up! You scored '+score+'. Fancy another go? 😜'}startBtn.textContent='PLAY AGAIN 🔨'}
+function begin(){clearInterval(clock);clearTimeout(spawn);score=0;time=30;round=0;running=true;scoreEl.textContent='0';timeEl.textContent='30';msg.textContent='GO GO GO!';startBtn.textContent='WHACK AWAY!';schedule();clock=setInterval(()=>{time--;timeEl.textContent=time;if(time<=10)msg.textContent='QUICK! QUICK! QUICK! ⚡';if(time<=0)finish()},1000)}
+startBtn.addEventListener('click',begin);
+document.getElementById('reset').addEventListener('click',()=>{best=0;localStorage.removeItem('whackAttackBest');bestEl.textContent='0';msg.textContent='Best score cleared. Fresh start!';});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
