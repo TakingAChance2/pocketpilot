@@ -5,7 +5,14 @@
 <meta name="theme-color" content="#101827"><title>PocketPilot | Survival Mode</title>
 <style>
 :root{--bg:#f3f6fb;--ink:#172033;--muted:#667085;--card:#fff;--line:#e6eaf0;--green:#138a5b;--red:#c43d4b;--navy:#101827;--blue:#3767d5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:960px;margin:auto;padding:22px 16px 48px}.top{background:var(--navy);color:#fff;padding:24px;border-radius:20px;display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-size:25px;font-weight:800;letter-spacing:-.7px}.brand span{color:#66d6a7}.top p{margin:5px 0 0;color:#c5cede}.pill{border:1px solid #536075;border-radius:30px;padding:7px 12px;font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #17203308}.metric small{display:block;color:var(--muted);font-weight:650}.metric strong{display:block;font-size:clamp(22px,4vw,30px);margin-top:7px;letter-spacing:-.7px}.green{color:var(--green)}.red{color:var(--red)}.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;color:var(--muted);font-weight:650}.field input{width:100%;border:1px solid #d8dee8;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}.field input:focus{outline:2px solid #b8caff;border-color:var(--blue)}.expense-row{display:grid;grid-template-columns:minmax(0,1fr) 135px 125px 40px;gap:8px;margin:8px 0}.expense-row input{min-width:0;border:1px solid #d8dee8;border-radius:9px;padding:10px;font:inherit}.btn{border:0;border-radius:10px;padding:11px 15px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--navy);color:#fff}.secondary{background:#edf2ff;color:#234ca9}.remove{background:#fff0f1;color:var(--red);padding:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{padding:13px 15px;border-radius:12px;background:#eaf7f0;color:#176544;margin-top:13px}.notice.warn{background:#fff1e9;color:#a1441b}.muted{color:var(--muted);font-size:13px}.progress{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--green);width:0;transition:width .2s}.footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.daily{background:#edf8f2;border:1px solid #ccebd9}.survival-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.survival-tile{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px}.survival-tile small{display:block;color:var(--muted);font-weight:650}.survival-tile strong{display:block;font-size:20px;margin-top:5px}.tag-essential{color:var(--green)}.tag-flex{color:#a15c16}.daily strong{color:var(--green)}@media(max-width:650px){.survival-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.grid .metric:last-child{grid-column:1/-1}.two{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.expense-row{grid-template-columns:1fr 110px 38px}.wrap{padding:14px 12px 32px}}
-</style></head>
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PocketPilot">
+</head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">Pocket<span>Pilot</span> ✦</div><p>Your money, under control.</p></div><div class="pill">SOUTH AFRICA · ZAR</div></header>
 <section class="grid">
@@ -66,4 +73,13 @@ function renderSpending(){const root=$('spendList');root.innerHTML='';if(!spendi
 function data(){return {income:$('income').value,balance:$('balance').value,payday:$('payday').value,expenses,spending}}
 function load(){try{const d=JSON.parse(localStorage.getItem('pocketpilot-v2')||'null');if(d){$('income').value=d.income||'';$('balance').value=d.balance||'';$('payday').value=d.payday||'';expenses=Array.isArray(d.expenses)?d.expenses:[];spending=Array.isArray(d.spending)?d.spending:[]}}catch(e){}if(!expenses.length)expenses=[{name:'Rent / bond',amount:'',kind:'essential'},{name:'Debit orders',amount:'',kind:'essential'},{name:'Groceries',amount:'',kind:'essential'}];renderExpenses();calc()}
 ['income','balance','payday'].forEach(id=>$(id).addEventListener('input',calc));$('add').onclick=()=>addExpense();$('logSpend').onclick=()=>{const name=$('spendName').value.trim(),amount=+$('spendAmount').value;if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter what you bought and a valid amount.');return}spending.unshift({name,amount:amount.toFixed(2),date:new Date().toLocaleDateString('en-ZA')});$('spendName').value='';$('spendAmount').value='';calc()};$('save').onclick=()=>{localStorage.setItem('pocketpilot-v2',JSON.stringify(data()));$('message').textContent='Your plan is saved on this device.'};$('reset').onclick=()=>{if(confirm('Clear your PocketPilot plan from this device?')){localStorage.removeItem('pocketpilot-v2');$('income').value='';$('balance').value='';$('payday').value='';expenses=[{name:'Rent / bond',amount:'',kind:'essential'},{name:'Debit orders',amount:'',kind:'essential'},{name:'Groceries',amount:'',kind:'essential'}];spending=[];renderExpenses();calc()}};load();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body></html>
