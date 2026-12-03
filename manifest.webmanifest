@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "PocketPilot – Survival Mode",
+  "short_name": "PocketPilot",
+  "description": "A simple South African personal budgeting app.",
+  "lang": "en-ZA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#101827",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
