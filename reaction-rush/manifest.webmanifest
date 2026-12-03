@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Reaction Rush",
+  "short_name": "Reaction Rush",
+  "description": "A funny little reaction-time game.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17122b",
+  "theme_color": "#17122b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
