@@ -36,4 +36,4 @@ $('start').addEventListener('click',start);$('left').addEventListener('pointerdo
 window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1);if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();jump()}});
 $('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=sound?'🔊 ON':'🔇 OFF';if(sound)beep()});
 render();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-</script></body></html>
+</script><footer style="text-align:center;color:#b9b1d2;font:800 11px system-ui,sans-serif;letter-spacing:1.5px;padding:18px 8px 8px;opacity:.85">A MAYHEW INDUSTRIES GAME</footer></body></html>
