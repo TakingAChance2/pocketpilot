@@ -1,0 +1,18 @@
+{
+  "name": "Pocket Arcade",
+  "short_name": "Pocket Arcade",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100e20",
+  "theme_color": "#100e20",
+  "description": "A collection of free little arcade games.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
