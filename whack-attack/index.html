@@ -40,4 +40,4 @@ function begin(){clearInterval(clock);clearTimeout(spawn);score=0;time=30;round=
 startBtn.addEventListener('click',begin);
 document.getElementById('reset').addEventListener('click',()=>{best=0;localStorage.removeItem('whackAttackBest');bestEl.textContent='0';msg.textContent='Best score cleared. Fresh start!';});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-</script></body></html>
+</script><footer style="text-align:center;color:#b9b1d2;font:800 11px system-ui,sans-serif;letter-spacing:1.5px;padding:18px 8px 8px;opacity:.85">A MAYHEW INDUSTRIES GAME</footer></body></html>
