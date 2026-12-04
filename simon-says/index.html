@@ -8,4 +8,4 @@ function nextRound(){round++;$('round').textContent=round;seq.push(Math.floor(Ma
 function start(){seq=[];round=0;pos=0;$('round').textContent=0;$('msg').textContent='Get ready…';nextRound()}
 function fail(){accept=false;$('msg').textContent='❌ Oops! You reached round '+round+'. Try again!'}
 pads.forEach((p,i)=>p.addEventListener('click',()=>{if(!accept||busy)return;flash(i);if(seq[pos]!==i){fail();return}pos++;if(pos===seq.length){accept=false;if(round>best){best=round;localStorage.setItem('simonSaysBest',best);$('best').textContent=best}$('msg').textContent='Nice! Next round…';setTimeout(nextRound,650)}}));$('start').onclick=start;
-</script></body></html>
+</script><footer style="text-align:center;color:#b9b1d2;font:800 11px system-ui,sans-serif;letter-spacing:1.5px;padding:18px 8px 8px;opacity:.85">A MAYHEW INDUSTRIES GAME</footer></body></html>
