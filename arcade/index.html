@@ -18,7 +18,7 @@
 <a class="game" href="../memory-match/"><div class="art">🧠</div><div><div class="name">Memory Match <span class="arrow">↗</span></div><div class="desc">Flip the cards, find all eight pairs and test your memory.</div><div class="play">PLAY NOW →</div></div></a>
 <a class="game" href="../snake-dash/"><div class="art">🐍</div><div><div class="name">Snake Dash <span class="arrow">↗</span></div><div class="desc">Eat, grow and dodge your own tail in this classic arcade challenge.</div><div class="play">PLAY NOW →</div></div></a>
 <a class="game" href="../simon-says/"><div class="art">🎵</div><div><div class="name">Simon Says <span class="arrow">↗</span></div><div class="desc">Remember the flashing colour sequence. Each round gets harder.</div><div class="play">PLAY NOW →</div></div></a>
-</section><div class="coming"><b>🎮 Six games and counting!</b>More madness coming soon.</div><div class="foot">POCKET ARCADE • BUILT FOR A GOOD LAUGH</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+</section><div class="coming"><b>🎮 Six games and counting!</b>More madness coming soon.</div><div class="foot">POCKET ARCADE • GAMES CREATED BY MAYHEW INDUSTRIES</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 let supabaseClient=null,currentPlayer=null;
 const nameInput=document.getElementById('nickname'),hello=document.getElementById('hello'),note=document.getElementById('profileNote');
 function loadProfile(){const name=localStorage.getItem('arcadePlayerName')||'';nameInput.value=name;hello.textContent=name?'Hey, '+name+'! 👋':'Hey, player! 👋';note.textContent=name?'Your arcade profile is saved on this device.':'Pick a nickname to personalise your arcade.'}
